@@ -36,7 +36,7 @@ node ~/discordian-date.mjs season
 
 The output is the full date, the year, or the season and day.
 
-## 3. Add the getter function
+## 3. Add the getter functions
 
 Open the neofetch config:
 
@@ -44,27 +44,37 @@ Open the neofetch config:
 nano ~/.config/neofetch/config.conf
 ```
 
-Go to the end of the file and add:
+Near the other getters, add:
 
 ```sh
-get_discordian_date() { discordian_date=$(node ~/discordian-date.mjs); }
+get_discordian_day() { discordian_day=$(node ~/discordian-date.mjs | cut -d, -f1); }
+get_discordian_date() { discordian_date=$(node ~/discordian-date.mjs season); }
+get_discordian_year() { discordian_year=$(node ~/discordian-date.mjs year | cut -d" " -f1); }
 ```
 
 A getter must set a variable. Do not make the getter print. The line `info "Label" var` runs `get_var` and reads `$var`.
 
-## 4. Add the line to print_info()
+## 4. Add the three lines to print_info()
 
-In the same file, find `print_info()`. Add this line after the Thelema lines:
+In the same file, find `print_info()`. Add these lines after the Thelema and Anno lines:
 
 ```sh
-info "Discordian" discordian_date
+info "Discordian" discordian_day
+info "Season" discordian_date
+info "YOLD" discordian_year
+```
+
+The full line `Setting Orange, Aftermath 58, 3192 YOLD` is too long for the column next to the logo and gets cut off. The setup splits it into three short lines instead. `node ~/discordian-date.mjs` alone still prints the full line.
+
+In neofetch, this shows:
+
+```text
+Discordian: Setting Orange
+Season: Aftermath 58
+YOLD: 3192
 ```
 
 Save and close nano: press Ctrl+O, then Enter, then Ctrl+X.
-
-## Note for phone screens
-
-On a phone screen, the label column is about 33 characters wide. Long lines wrap to the left edge.
 
 ## License
 
