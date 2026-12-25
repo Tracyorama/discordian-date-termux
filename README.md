@@ -8,6 +8,16 @@ The Discordian calendar has 5 seasons of 73 days and a 5-day week. On leap years
 Setting Orange, Aftermath 58, 3192 YOLD
 ```
 
+## Prerequisites
+
+Termux is the app where the commands run. Install it from [F-Droid](https://f-droid.org/packages/com.termux/) or [GitHub](https://github.com/termux/termux-app/releases).
+
+Node.js runs the script. Install it inside Termux:
+
+```sh
+pkg install nodejs
+```
+
 ## 1. Install Node.js
 
 Open Termux and run this if Node.js is not installed yet:
@@ -64,7 +74,7 @@ info "Season" discordian_date
 info "YOLD" discordian_year
 ```
 
-The full line `Setting Orange, Aftermath 58, 3192 YOLD` is too long for the column next to the logo and gets cut off. The setup splits it into three short lines instead. `node ~/discordian-date.mjs` alone still prints the full line.
+The full line `Setting Orange, Aftermath 58, 3192 YOLD@ is too long for the column next to the logo and gets cut off. The setup splits it into three short lines instead. `node ~/discordian-date.mjs` alone still prints the full line.
 
 In neofetch, this shows:
 
