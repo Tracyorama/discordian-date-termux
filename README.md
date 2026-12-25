@@ -10,7 +10,7 @@ Setting Orange, Aftermath 58, 3192 YOLD
 
 ## Prerequisites
 
-Termux is the app where the commands run. Install it from [F-Droid](https://f-droid.org/packages/com.termux/) or [GitHub](https://github.com/termux/termux-app/releases). Do not install it from the Google Play Store. That version is old and no longer updated.
+Termux is the app where the commands run. Install it from [F-Droid](https://f-droid.org/packages/com.termux/) or [GitHub](https://github.com/termux/termux-app/releases). Do not install it from the Google Play Store. That version is old and no longer updated. Pick updates from F-Droid or GitHub, and do not mix them. If you install from one, keep updating from that one.
 
 Node.js runs the script. Install it inside Termux:
 
